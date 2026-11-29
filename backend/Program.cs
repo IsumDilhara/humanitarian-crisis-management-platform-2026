@@ -549,8 +549,14 @@ if (app.Configuration.GetValue<bool>("Operations:MigrateOnStartup"))
 // =====================================================
 // 9. Seed HUMANAID Roles
 // =====================================================
-
-await IdentityRoleSeeder.SeedRolesAsync(app.Services);
+try
+{
+    await IdentityRoleSeeder.SeedRolesAsync(app.Services);
+}
+catch (Exception ex)
+{
+    app.Logger.LogWarning(ex, "Unable to seed initial roles at startup (database may be offline or starting up).");
+}
 
 if ((app.Environment.IsDevelopment() || isE2eEnvironment) &&
     app.Configuration["Operations:GrantAdminEmail"] is { Length: > 0 } adminEmail)
