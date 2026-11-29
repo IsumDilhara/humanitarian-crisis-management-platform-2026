@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace HumanitarianCrisis.Api.Migrations
+namespace HumanitarianCrisis.Api.Data.Migrations
 {
     /// <inheritdoc />
     public partial class InitialPostgresSchema : Migration
@@ -159,7 +159,7 @@ namespace HumanitarianCrisis.Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_DonationCampaigns", x => x.Id);
-                    table.CheckConstraint("CK_DonationCampaigns_TargetAndDates", "[TargetAmount] > 0 AND [EndsAt] > [StartsAt]");
+                    table.CheckConstraint("CK_DonationCampaigns_TargetAndDates", "\"TargetAmount\" > 0 AND \"EndsAt\" > \"StartsAt\"");
                 });
 
             migrationBuilder.CreateTable(
@@ -250,8 +250,8 @@ namespace HumanitarianCrisis.Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Shelters", x => x.Id);
-                    table.CheckConstraint("CK_Shelters_Coordinates", "([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)");
-                    table.CheckConstraint("CK_Shelters_Occupancy", "[Capacity] > 0 AND [Occupied] >= 0 AND [Occupied] <= [Capacity]");
+                    table.CheckConstraint("CK_Shelters_Coordinates", "(\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)");
+                    table.CheckConstraint("CK_Shelters_Occupancy", "\"Capacity\" > 0 AND \"Occupied\" >= 0 AND \"Occupied\" <= \"Capacity\"");
                 });
 
             migrationBuilder.CreateTable(
@@ -625,7 +625,7 @@ namespace HumanitarianCrisis.Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ResourceInventories", x => x.Id);
-                    table.CheckConstraint("CK_ResourceInventories_Coordinates", "(([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)) AND ([IsPublicLocation] = 0 OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL))");
+                    table.CheckConstraint("CK_ResourceInventories_Coordinates", "((\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)) AND (\"IsPublicLocation\" = FALSE OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL))");
                     table.ForeignKey(
                         name: "FK_ResourceInventories_GNDivisions_GNDivisionId",
                         column: x => x.GNDivisionId,
@@ -684,7 +684,7 @@ namespace HumanitarianCrisis.Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_DonationExpenditures", x => x.Id);
-                    table.CheckConstraint("CK_DonationExpenditures_Amount", "[Amount] > 0");
+                    table.CheckConstraint("CK_DonationExpenditures_Amount", "\"Amount\" > 0");
                     table.ForeignKey(
                         name: "FK_DonationExpenditures_DonationCampaigns_CampaignId",
                         column: x => x.CampaignId,
@@ -995,7 +995,7 @@ namespace HumanitarianCrisis.Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_DonationMovements", x => x.Id);
-                    table.CheckConstraint("CK_DonationMovements_Quantity", "[Quantity] > 0");
+                    table.CheckConstraint("CK_DonationMovements_Quantity", "\"Quantity\" > 0");
                     table.ForeignKey(
                         name: "FK_DonationMovements_DonationRecords_DonationRecordId",
                         column: x => x.DonationRecordId,
@@ -1244,7 +1244,7 @@ namespace HumanitarianCrisis.Api.Migrations
                 table: "EmergencyRequests",
                 columns: new[] { "RequesterUserId", "ClientRequestId" },
                 unique: true,
-                filter: "[ClientRequestId] IS NOT NULL");
+                filter: "\"ClientRequestId\" IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_GNDivisions_DSDivisionId_Code",

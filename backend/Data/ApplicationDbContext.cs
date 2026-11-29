@@ -139,13 +139,13 @@ public class ApplicationDbContext
             .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Shelter>().ToTable(table =>
         {
-            table.HasCheckConstraint("CK_Shelters_Occupancy", "[Capacity] > 0 AND [Occupied] >= 0 AND [Occupied] <= [Capacity]");
+            table.HasCheckConstraint("CK_Shelters_Occupancy", "\"Capacity\" > 0 AND \"Occupied\" >= 0 AND \"Occupied\" <= \"Capacity\"");
             table.HasCheckConstraint("CK_Shelters_Coordinates",
-                "([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)");
+                "(\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)");
         });
         modelBuilder.Entity<ResourceInventory>().ToTable(table => table.HasCheckConstraint(
             "CK_ResourceInventories_Coordinates",
-            "(([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)) AND ([IsPublicLocation] = 0 OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL))"));
+            "((\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)) AND (\"IsPublicLocation\" = FALSE OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL))"));
         modelBuilder.Entity<ResourceInventory>().Property(row => row.LastUpdatedAt).IsConcurrencyToken();
         modelBuilder.Entity<ShelterPlacement>()
             .HasOne(row => row.EmergencyRequest).WithMany().OnDelete(DeleteBehavior.Restrict);
@@ -172,7 +172,7 @@ public class ApplicationDbContext
         modelBuilder.Entity<DonationRecord>().HasIndex(row => new { row.CampaignId, row.Status });
         modelBuilder.Entity<DonationCampaign>().HasIndex(row => new { row.Status, row.StartsAt, row.EndsAt });
         modelBuilder.Entity<DonationCampaign>().ToTable(table => table.HasCheckConstraint(
-            "CK_DonationCampaigns_TargetAndDates", "[TargetAmount] > 0 AND [EndsAt] > [StartsAt]"));
+            "CK_DonationCampaigns_TargetAndDates", "\"TargetAmount\" > 0 AND \"EndsAt\" > \"StartsAt\""));
         modelBuilder.Entity<DonationMovement>()
             .HasOne(row => row.DonationRecord).WithMany(row => row.Movements).HasForeignKey(row => row.DonationRecordId)
             .OnDelete(DeleteBehavior.Restrict);
@@ -181,7 +181,7 @@ public class ApplicationDbContext
             .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<DonationMovement>().HasIndex(row => new { row.DonationRecordId, row.Kind, row.RecordedAt });
         modelBuilder.Entity<DonationMovement>().ToTable(table => table.HasCheckConstraint(
-            "CK_DonationMovements_Quantity", "[Quantity] > 0"));
+            "CK_DonationMovements_Quantity", "\"Quantity\" > 0"));
         modelBuilder.Entity<DonationExpenditure>()
             .HasOne(row => row.Campaign).WithMany().HasForeignKey(row => row.CampaignId)
             .OnDelete(DeleteBehavior.Restrict);
@@ -190,7 +190,7 @@ public class ApplicationDbContext
             .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<DonationExpenditure>().HasIndex(row => new { row.Status, row.RecordedAt });
         modelBuilder.Entity<DonationExpenditure>().ToTable(table => table.HasCheckConstraint(
-            "CK_DonationExpenditures_Amount", "[Amount] > 0"));
+            "CK_DonationExpenditures_Amount", "\"Amount\" > 0"));
         modelBuilder.Entity<DonationAuditEvent>().HasIndex(row => new { row.EntityType, row.EntityId, row.OccurredAt });
         modelBuilder.Entity<TriageRecommendation>()
             .HasIndex(row => row.EmergencyRequestId).IsUnique();
@@ -253,7 +253,7 @@ public class ApplicationDbContext
         modelBuilder.Entity<EmergencyRequest>().HasIndex(row => row.RequesterUserId);
         modelBuilder.Entity<EmergencyRequest>()
             .HasIndex(row => new { row.RequesterUserId, row.ClientRequestId }).IsUnique()
-            .HasFilter("[ClientRequestId] IS NOT NULL");
+            .HasFilter("\"ClientRequestId\" IS NOT NULL");
         modelBuilder.Entity<CrisisReport>()
             .HasOne(row => row.Province).WithMany().HasForeignKey(row => row.ProvinceId)
             .OnDelete(DeleteBehavior.Restrict);

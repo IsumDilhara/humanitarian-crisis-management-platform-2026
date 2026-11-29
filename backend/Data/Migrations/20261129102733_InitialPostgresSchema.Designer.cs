@@ -9,10 +9,10 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace HumanitarianCrisis.Api.Migrations
+namespace HumanitarianCrisis.Api.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261129101728_InitialPostgresSchema")]
+    [Migration("20261129102733_InitialPostgresSchema")]
     partial class InitialPostgresSchema
     {
         /// <inheritdoc />
@@ -556,7 +556,7 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.ToTable("DonationCampaigns", t =>
                         {
-                            t.HasCheckConstraint("CK_DonationCampaigns_TargetAndDates", "[TargetAmount] > 0 AND [EndsAt] > [StartsAt]");
+                            t.HasCheckConstraint("CK_DonationCampaigns_TargetAndDates", "\"TargetAmount\" > 0 AND \"EndsAt\" > \"StartsAt\"");
                         });
                 });
 
@@ -622,7 +622,7 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.ToTable("DonationExpenditures", t =>
                         {
-                            t.HasCheckConstraint("CK_DonationExpenditures_Amount", "[Amount] > 0");
+                            t.HasCheckConstraint("CK_DonationExpenditures_Amount", "\"Amount\" > 0");
                         });
                 });
 
@@ -670,7 +670,7 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.ToTable("DonationMovements", t =>
                         {
-                            t.HasCheckConstraint("CK_DonationMovements_Quantity", "[Quantity] > 0");
+                            t.HasCheckConstraint("CK_DonationMovements_Quantity", "\"Quantity\" > 0");
                         });
                 });
 
@@ -915,7 +915,7 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.HasIndex("RequesterUserId", "ClientRequestId")
                         .IsUnique()
-                        .HasFilter("[ClientRequestId] IS NOT NULL");
+                        .HasFilter("\"ClientRequestId\" IS NOT NULL");
 
                     b.ToTable("EmergencyRequests");
                 });
@@ -1261,7 +1261,7 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.ToTable("ResourceInventories", t =>
                         {
-                            t.HasCheckConstraint("CK_ResourceInventories_Coordinates", "(([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)) AND ([IsPublicLocation] = 0 OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL))");
+                            t.HasCheckConstraint("CK_ResourceInventories_Coordinates", "((\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)) AND (\"IsPublicLocation\" = FALSE OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL))");
                         });
                 });
 
@@ -1442,9 +1442,9 @@ namespace HumanitarianCrisis.Api.Migrations
 
                     b.ToTable("Shelters", t =>
                         {
-                            t.HasCheckConstraint("CK_Shelters_Coordinates", "([Latitude] IS NULL AND [Longitude] IS NULL) OR ([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL AND [Latitude] BETWEEN 5.8 AND 10.1 AND [Longitude] BETWEEN 79.4 AND 82)");
+                            t.HasCheckConstraint("CK_Shelters_Coordinates", "(\"Latitude\" IS NULL AND \"Longitude\" IS NULL) OR (\"Latitude\" IS NOT NULL AND \"Longitude\" IS NOT NULL AND \"Latitude\" BETWEEN 5.8 AND 10.1 AND \"Longitude\" BETWEEN 79.4 AND 82)");
 
-                            t.HasCheckConstraint("CK_Shelters_Occupancy", "[Capacity] > 0 AND [Occupied] >= 0 AND [Occupied] <= [Capacity]");
+                            t.HasCheckConstraint("CK_Shelters_Occupancy", "\"Capacity\" > 0 AND \"Occupied\" >= 0 AND \"Occupied\" <= \"Capacity\"");
                         });
                 });
 
