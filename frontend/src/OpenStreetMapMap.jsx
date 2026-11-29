@@ -36,9 +36,10 @@ export default function OpenStreetMapMap({
   useEffect(() => {
     if (!element.current) return undefined
     const map = L.map(element.current, { scrollWheelZoom: false }).setView([7.8731, 80.7718], 7)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map)
     const layers = L.layerGroup().addTo(map)
     mapRef.current = map
