@@ -69,12 +69,8 @@ public sealed class AdministrativeLocationsController(ApplicationDbContext db) :
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
-            query = db.Database.IsSqlServer()
-                ? query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
-                    || EF.Functions.Collate(row.NameSinhala, UnicodeAwareCollation).Contains(term)
-                    || EF.Functions.Collate(row.NameTamil, UnicodeAwareCollation).Contains(term))
-                : query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
-                    || row.NameSinhala.Contains(term) || row.NameTamil.Contains(term));
+            query = query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
+                || row.NameSinhala.Contains(term) || row.NameTamil.Contains(term));
         }
 
         return Ok(await query.OrderBy(row => row.NameEnglish)
@@ -108,13 +104,9 @@ public sealed class AdministrativeLocationsController(ApplicationDbContext db) :
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
-            query = db.Database.IsSqlServer()
-                ? query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
-                    || (row.NameSinhala != null && EF.Functions.Collate(row.NameSinhala, UnicodeAwareCollation).Contains(term))
-                    || (row.NameTamil != null && EF.Functions.Collate(row.NameTamil, UnicodeAwareCollation).Contains(term)))
-                : query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
-                    || (row.NameSinhala != null && row.NameSinhala.Contains(term))
-                    || (row.NameTamil != null && row.NameTamil.Contains(term)));
+            query = query.Where(row => row.Code.Contains(term) || row.NameEnglish.Contains(term)
+                || (row.NameSinhala != null && row.NameSinhala.Contains(term))
+                || (row.NameTamil != null && row.NameTamil.Contains(term)));
         }
 
         return Ok(await query.OrderBy(row => row.NameEnglish)

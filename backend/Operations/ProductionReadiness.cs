@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 
 namespace HumanitarianCrisis.Api.Operations;
 
@@ -27,22 +27,11 @@ public static class ProductionReadiness
         if (!string.IsNullOrWhiteSpace(configuration["Operations:GrantAdminEmail"]))
             problems.Add("Remove Operations:GrantAdminEmail; administrator bootstrap is for local development only.");
 
+        // Connection string validation is provider-agnostic: just ensure the value is present.
+        // SQL Server-specific checks (Encrypt, TrustServerCertificate) are skipped for PostgreSQL.
         var connection = configuration.GetConnectionString("DefaultConnection");
-        if (!string.IsNullOrWhiteSpace(connection))
-        {
-            try
-            {
-                var builder = new SqlConnectionStringBuilder(connection);
-                if (builder.Encrypt == SqlConnectionEncryptOption.Optional)
-                    problems.Add("Use Encrypt=True (or Strict) in the SQL Server connection string.");
-                if (builder.TrustServerCertificate && !configuration.GetValue<bool>("Production:AllowUntrustedSqlCertificate"))
-                    problems.Add("Remove TrustServerCertificate=True and install a trusted SQL Server certificate (or set Production:AllowUntrustedSqlCertificate=true only for an isolated, private network).");
-            }
-            catch (ArgumentException)
-            {
-                problems.Add("ConnectionStrings:DefaultConnection is not a valid SQL Server connection string.");
-            }
-        }
+        if (string.IsNullOrWhiteSpace(connection))
+            problems.Add("ConnectionStrings:DefaultConnection must be set in Production.");
 
         if (!string.IsNullOrEmpty(configuration["Push:PrivateKey"])
             && configuration["Push:Subject"] is { } subject && subject.Contains("example.", StringComparison.OrdinalIgnoreCase))

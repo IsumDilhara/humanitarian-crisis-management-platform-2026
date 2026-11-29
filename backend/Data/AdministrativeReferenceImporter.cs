@@ -122,14 +122,6 @@ public sealed class AdministrativeReferenceImporter(ApplicationDbContext db, Tim
     /// </summary>
     public async Task<int> FillOfficialGnTamilNamesAsync(CancellationToken ct = default)
     {
-        if (db.Database.IsSqlServer())
-        {
-            // Set-based, a few statements instead of one UPDATE per GN division.
-            var updated = 0;
-            foreach (var sql in GnTamilNameReference.FillStatements())
-                updated += await db.Database.ExecuteSqlRawAsync(sql, ct);
-            return updated;
-        }
         var official = GnTamilNameReference.Load().ToDictionary(row => row.Code, StringComparer.Ordinal);
         var filled = 0;
         foreach (var codes in official.Keys.Chunk(1000))

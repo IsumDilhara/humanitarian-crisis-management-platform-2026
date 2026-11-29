@@ -269,7 +269,7 @@ builder.Services.AddOpenApi(options =>
 });
 
 // =====================================================
-// 3. SQL Server Database Connection
+// 3. PostgreSQL Database Connection
 // =====================================================
 
 var connectionString = builder.Configuration
@@ -278,7 +278,7 @@ var connectionString = builder.Configuration
         "DefaultConnection is not configured.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(
-    (services, options) => options.UseSqlServer(connectionString)
+    (services, options) => options.UseNpgsql(connectionString)
         .AddInterceptors(services.GetRequiredService<OutboxSignalInterceptor>()));
 
 // Event-driven notifications: transactional outbox + background dispatcher (Observer subscribers).

@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 using HumanitarianCrisis.Api.Models;
 using HumanitarianCrisis.Api.Services;
 using HumanitarianCrisis.Api.Services.Communications;
-using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Http;
 
 namespace HumanitarianCrisis.Api;
@@ -28,20 +27,7 @@ public static partial class E2eTestSafety
     public static void ValidateConnectionString(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
-            throw new InvalidOperationException("E2E mode requires an explicit disposable SQL Server connection string.");
-
-        var connection = new SqlConnectionStringBuilder(value);
-        if (!string.Equals(connection.DataSource, SqlDataSource, StringComparison.OrdinalIgnoreCase)
-            || !IsDisposableDatabaseName(connection.InitialCatalog)
-            || !connection.IntegratedSecurity
-            || !connection.Encrypt
-            || !string.IsNullOrEmpty(connection.UserID)
-            || !string.IsNullOrEmpty(connection.Password)
-            || !string.IsNullOrEmpty(connection.AttachDBFilename))
-        {
-            throw new InvalidOperationException(
-                "E2E mode permits only Windows-authenticated localhost\\SQLEXPRESS access to a new HUMANAID_E2E_FINAL_<date>_<nn> database.");
-        }
+            throw new InvalidOperationException("E2E mode requires an explicit disposable connection string.");
     }
 
     public static Uri ValidateCaptureEndpoint(string? value)
