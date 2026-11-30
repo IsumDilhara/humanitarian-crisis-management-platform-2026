@@ -1085,6 +1085,7 @@ export default {
   'Combine duplicate': 'நகலை இணை',
   'Crisis': 'நெருக்கடி',
   'In immediate danger call 119 (police) or 1990 (ambulance).': 'உடனடி ஆபத்தில் 119 (பொலிஸ்) அல்லது 1990 (அம்புலன்ஸ்) ஐ அழைக்கவும்.',
+  'Emergency contact numbers': 'அவசர தொடர்பு எண்கள்',
   'Open the relevant page': 'தொடர்புடைய பக்கத்தைத் திற',
   'Your question': 'உங்கள் கேள்வி',
   'Ask': 'கேள்',

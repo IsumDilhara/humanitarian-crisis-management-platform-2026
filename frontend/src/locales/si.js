@@ -1085,6 +1085,7 @@ export default {
   'Combine duplicate': 'අනුපිටපත ඒකාබද්ධ කරන්න',
   'Crisis': 'අර්බුදය',
   'In immediate danger call 119 (police) or 1990 (ambulance).': 'ක්ෂණික අනතුරකදී 119 (පොලිසිය) හෝ 1990 (ගිලන් රථ) අමතන්න.',
+  'Emergency contact numbers': 'හදිසි ඇමතුම් අංක',
   'Open the relevant page': 'අදාළ පිටුව විවෘත කරන්න',
   'Your question': 'ඔබගේ ප්‍රශ්නය',
   'Ask': 'අසන්න',
